@@ -1,0 +1,72 @@
+version: v1alpha1
+debug: false
+persist: true
+machine:
+    type: worker
+    token: i7k40f.rkifc1nzm26drzau
+    ca:
+        crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJQekNCOHFBREFnRUNBaEVBb2h5L1pnVzlWbkxxaFBTVGZSeGVkekFGQmdNclpYQXdFREVPTUF3R0ExVUUKQ2hNRmRHRnNiM013SGhjTk1qWXdOekEzTURjd05qVTRXaGNOTXpZd056QTBNRGN3TmpVNFdqQVFNUTR3REFZRApWUVFLRXdWMFlXeHZjekFxTUFVR0F5dGxjQU1oQUc1UHFqWFAxMVprdFkyZlp1OFd3N3FvdG1nTUVzUXFDWjJCCkdNdHRFVVZhbzJFd1h6QU9CZ05WSFE4QkFmOEVCQU1DQW9Rd0hRWURWUjBsQkJZd0ZBWUlLd1lCQlFVSEF3RUcKQ0NzR0FRVUZCd01DTUE4R0ExVWRFd0VCL3dRRk1BTUJBZjh3SFFZRFZSME9CQllFRklCOHN3V3gwK21pMURyQQo2L2lDQ3oySkRLbVZNQVVHQXl0bGNBTkJBSzdRQW9DSmhEak15TTFORUVpU0JqOXNJbGZITjlBdnk0TmZqN09XCjVyMHZHSGlxK3gySE1QdTJTWWV0bEgweElVVEMrNFZDaERNK1lYQ3dueHZxSmdvPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
+        key: ""
+    certSANs: []
+    kubelet:
+        image: ghcr.io/siderolabs/kubelet:v1.35.0
+        extraArgs:
+            node-ip: 10.10.99.156
+        defaultRuntimeSeccompProfileEnabled: true
+        disableManifestsDirectory: true
+    network:
+        interfaces:
+            - interface: eth0
+              addresses:
+                - 10.10.99.156/24
+              routes:
+                - network: 0.0.0.0/0
+                  gateway: 10.10.99.1
+        nameservers:
+            - 1.1.1.1
+            - 8.8.8.8
+    install:
+        disk: /dev/sda
+        image: ghcr.io/siderolabs/installer:v1.13.5
+        wipe: false
+        grubUseUKICmdline: true
+    features:
+        diskQuotaSupport: true
+        kubePrism:
+            enabled: true
+            port: 7445
+        hostDNS:
+            enabled: true
+            forwardKubeDNSToHost: true
+    kernel:
+        modules:
+            - name: openvswitch
+cluster:
+    id: GvFnk-wBQghv5x9FwKAPT0iT8GjPrrae55KAIZTFxos=
+    secret: f3JlOO8eUkpL/CqdgSwD+s2Im7YO0ZU3Sw9fSxEdYiE=
+    controlPlane:
+        endpoint: https://10.10.99.119:6443
+    clusterName: k8s-openstack
+    network:
+        cni:
+            name: none
+        dnsDomain: cluster.local
+        podSubnets:
+            - 10.16.0.0/16
+        serviceSubnets:
+            - 10.96.0.0/12
+    token: rpmwj1.ark1bvosthmvseir
+    ca:
+        crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJpVENDQVMrZ0F3SUJBZ0lRYlFwenFBcDI3dFEySGlub1RtS2l4REFLQmdncWhrak9QUVFEQWpBVk1STXcKRVFZRFZRUUtFd3ByZFdKbGNtNWxkR1Z6TUI0WERUSTJNRGN3TnpBM01EWTFPRm9YRFRNMk1EY3dOREEzTURZMQpPRm93RlRFVE1CRUdBMVVFQ2hNS2EzVmlaWEp1WlhSbGN6QlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VICkEwSUFCTktCTVV2ZTl5dUR1L1dVcE9aek1kRTg4UE9MVWxuN0FqcUxodkhOU3BwdDhOazdQbm1FZ1VGVnVhRGYKY0J3TnViSkJiVkVycS9pU21nZjdLVzZtb3ZXallUQmZNQTRHQTFVZER3RUIvd1FFQXdJQ2hEQWRCZ05WSFNVRQpGakFVQmdnckJnRUZCUWNEQVFZSUt3WUJCUVVIQXdJd0R3WURWUjBUQVFIL0JBVXdBd0VCL3pBZEJnTlZIUTRFCkZnUVVhSERXMWJlakhoU0tYY1JOdmN2bWVhd0hheVF3Q2dZSUtvWkl6ajBFQXdJRFNBQXdSUUloQUpCcEdYQzMKNHliSjRPUE5Mbll5V3dMNTVSVmJubEkrclVCbWhjR2lRMXpFQWlCbXQzaFd5R2lMU0poQlJhVzBEMEFTT3JVSQpZcmZpcVVXbU95L0JSTFJqeFE9PQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
+        key: ""
+    discovery:
+        enabled: true
+        registries:
+            kubernetes:
+                disabled: true
+            service: {}
+    allowSchedulingOnControlPlanes: true
+---
+apiVersion: v1alpha1
+kind: HostnameConfig
+auto: stable
