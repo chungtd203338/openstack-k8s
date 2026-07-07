@@ -1,0 +1,11 @@
+kubectl create ns openebs
+
+kubectl label namespace openebs   pod-security.kubernetes.io/enforce=privileged   pod-security.kubernetes.io/audit=privileged   pod-security.kubernetes.io/warn=privileged   --overwrite
+
+helm repo add openebs https://openebs.github.io/openebs
+
+helm repo update
+
+helm upgrade --install openebs openebs/openebs \
+  -n openebs \
+  -f openebs-values.yaml

@@ -16,12 +16,15 @@ machine:
         disableManifestsDirectory: true
     network:
         interfaces:
-            - interface: eth0
+            - interface: ens18
               addresses:
                 - 10.10.99.156/24
               routes:
                 - network: 0.0.0.0/0
                   gateway: 10.10.99.1
+            - interface: ens19
+              addresses:
+                - 192.168.99.11/24
         nameservers:
             - 1.1.1.1
             - 8.8.8.8

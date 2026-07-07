@@ -1,4 +1,0 @@
-sortOptions:
-  order: fifo
-resources:
-  - https://github.com/rabbitmq/cluster-operator/releases/download/v2.19.1/cluster-operator.yml

@@ -1,6 +1,0 @@
-sortOptions:
-  order: fifo
-resources:
-  - skyline-mariadb-database.yaml
-  - all.yaml
-  - hpa-skyline-api-server.yaml

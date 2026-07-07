@@ -1,0 +1,60 @@
+openebs-crds:
+  csi:
+    volumeSnapshots:
+      enabled: false
+
+engines:
+  local:
+    hostpath:
+      enabled: true
+
+    lvm:
+      enabled: false
+
+    zfs:
+      enabled: false
+
+    rawfile:
+      enabled: false
+
+  replicated:
+    mayastor:
+      enabled: false
+
+localpv-provisioner:
+  rbac:
+    create: true
+
+zfs-localpv:
+  crds:
+    zfsLocalPv:
+      enabled: false
+
+lvm-localpv:
+  crds:
+    lvmLocalPv:
+      enabled: false
+
+rawfile-localpv:
+  crds:
+    csi:
+      volumeSnapshots:
+        enabled: false
+
+mayastor:
+  enabled: false
+  csi:
+    node:
+      initContainers:
+        enabled: false
+  crds:
+    enabled: false
+
+loki:
+  enabled: false
+
+alloy:
+  enabled: false
+
+preUpgradeHook:
+  enabled: false
